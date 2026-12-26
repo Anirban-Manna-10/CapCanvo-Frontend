@@ -1,8 +1,8 @@
 import * as signalR from "@microsoft/signalr";
 
-const API_BASE_URL = import.meta.env.VITE_API_LOCAL_URL;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 if (!API_BASE_URL) {
-  throw new Error("VITE_API_LOCAL_URL is not defined in .env file");
+  throw new Error("VITE_API_BASE_URL is not defined in .env file");
 }
 
 let connection: signalR.HubConnection | null = null;
