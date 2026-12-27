@@ -2,25 +2,18 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { useAuth } from "@clerk/clerk-react";
 import { BoardProvider } from "../contexts/BoardContext";
+import PageLoader from "../compoenents/PageLoader";
 
 // --- Lazy-loaded pages ---
 const Landing = lazy(() => import("../Pages/Landing"));
 const Dashboard = lazy(() => import("../Pages/Dashboard"));
 const Board = lazy(() => import("../Pages/Board"));
-
-// --- Simple fallback shown while a chunk is downloading ---
-function PageLoader() {
-  return (
-    <div className="flex h-screen w-screen items-center justify-center">
-      <span className="text-sm text-muted-foreground">Loading...</span>
-    </div>
-  );
-}
+const JoinBoard = lazy(() => import("../Pages/JoinBoard"));
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isSignedIn, isLoaded } = useAuth();
 
-  if (!isLoaded) return <PageLoader />;
+  if (!isLoaded) return <PageLoader message="Checking your session…" />;
   if (!isSignedIn) return <Navigate to="/" replace />;
 
   return <>{children}</>;
@@ -52,6 +45,10 @@ export default function AppRouter() {
               </ProtectedRoute>
             }
           />
+
+          <Route path="/join/:shareToken" element={<JoinBoard />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

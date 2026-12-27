@@ -1,11 +1,12 @@
 import { createContext, useContext, useReducer } from "react";
 import type { ReactNode } from "react";
 import type { BoardElement } from "../types/canvas.types";
+import type { ActiveUser } from "../types/board.types";
 
 // ---- 1. Shape of the state ----
 interface BoardState {
   elements: Record<string, BoardElement>;
-  activeUsers: string[];
+  activeUsers: ActiveUser[];
   cursors: Record<string, { x: number; y: number }>;
 }
 
@@ -21,7 +22,7 @@ type BoardAction =
   | { type: "UPDATE_ELEMENT"; payload: BoardElement }
   | { type: "REMOVE_ELEMENT"; payload: string }
   | { type: "SET_ELEMENTS"; payload: BoardElement[] }
-  | { type: "SET_ACTIVE_USERS"; payload: string[] }
+  | { type: "SET_ACTIVE_USERS"; payload: ActiveUser[] }
   | { type: "SET_CURSOR"; payload: { connectionId: string; x: number; y: number } }
   | { type: "REMOVE_CURSOR"; payload: string };
 

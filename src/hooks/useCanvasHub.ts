@@ -2,13 +2,14 @@ import { useEffect, useRef, useCallback } from "react";
 import * as signalR from "@microsoft/signalr";
 import { getClerkToken } from "../lib/apiClient";
 import type { BoardElement } from "../types/canvas.types";
+import type { ActiveUser } from "../types/board.types";
 
 interface UseCanvasHubOptions {
   boardId: string;
   onElementAdded: (el: BoardElement) => void;
   onElementUpdated: (el: BoardElement) => void;
   onElementDeleted: (id: string) => void;
-  onActiveUsers?: (users: string[]) => void;
+  onActiveUsers?: (users: ActiveUser[]) => void;
   onCursorMoved?: (connectionId: string, x: number, y: number) => void;
 }
 
