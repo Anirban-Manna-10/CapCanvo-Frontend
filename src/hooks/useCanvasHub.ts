@@ -26,8 +26,10 @@ export function useCanvasHub({
   useEffect(() => {
     if (!boardId) return;
 
+    const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5138").replace(/\/+$/, "");
+
     const connection = new signalR.HubConnectionBuilder()
-      .withUrl("http://localhost:5138/hubs/canvas", {
+      .withUrl(`${apiBaseUrl}/hubs/canvas`, {
         accessTokenFactory: () => getClerkToken(),
       })
       .withAutomaticReconnect()
